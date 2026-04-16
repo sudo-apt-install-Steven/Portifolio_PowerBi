@@ -5,7 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import styles from "./Dock.module.css";
 import { BarChart3, GraduationCap, LineChart, PieChart, Users } from "lucide-react";
 
-export type ReportType = "escolar" | "enem" | "vendas" | "prova" | "aulas" | "resposta";
+export type ReportType = "escolar" | "enem" | "vendas" | "aulas" | "resposta";
 
 interface DockProps {
   activeReport: ReportType | null;
@@ -31,7 +31,7 @@ function DockIcon({
   isActive: boolean;
   onClick: () => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
 
   const distanceOrigin = useTransform(mouseX, (val: number) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
