@@ -1,0 +1,72 @@
+.dockWrapper {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.dock {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--dock-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  align-items: flex-end;
+}
+
+.iconContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a0a0a0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.iconContainer:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.iconContainer.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 112, 243, 0.4);
+}
+
+.iconElement {
+  width: 50%;
+  height: 50%;
+}
+
+.tooltip {
+  position: absolute;
+  top: -40px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  pointer-events: none;
+  white-space: nowrap;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.iconContainer:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
